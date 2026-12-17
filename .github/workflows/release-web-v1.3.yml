@@ -1,0 +1,31 @@
+name: Publish standalone HTML release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-web-v1.3.yml
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Build standalone HTML
+        run: python app/tools/build_single_html.py
+      - name: Create v1.3 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.3 \
+            "app/dist/奇门遁甲排盘.html" \
+            --repo "${{ github.repository }}" \
+            --target b8a0ed559f01aedebaf4d9f90a13f5ef6cefb2b9 \
+            --title "奇门遁甲排盘 v1.3" \
+            --notes "奇门遁甲排盘离线单文件 HTML（版本 1.3）。"
