@@ -30,9 +30,5 @@ jobs:
             --target b8a0ed559f01aedebaf4d9f90a13f5ef6cefb2b9 \
             --title "奇门遁甲排盘 v1.3" \
             --notes "奇门遁甲排盘离线单文件 HTML（版本 1.3）。"
-          UPLOAD_URL=$(gh api "repos/${{ github.repository }}/releases/tags/v1.3" --jq .upload_url | sed 's/{.*//')
-          ENCODED_NAME=$(python -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "奇门遁甲排盘.html")
-          curl --fail-with-body --silent --show-error -X POST "${UPLOAD_URL}?name=${ENCODED_NAME}" \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Content-Type: text/html; charset=utf-8" \
-            --data-binary "@app/dist/奇门遁甲排盘.html"
+          cp "app/dist/奇门遁甲排盘.html" "app/dist/qimen-v1.3.html"
+          gh release upload v1.3 "app/dist/qimen-v1.3.html" --repo "${{ github.repository }}"
